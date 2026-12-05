@@ -8,4 +8,4 @@ src/Velkora.Workshop.Api/wwwroot/
 .env
 deploy/.env
 *.log
-data/
+/src/Velkora.Workshop.Api/data/
