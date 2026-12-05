@@ -1,0 +1,29 @@
+databases:
+  - name: workshop-desk-db
+    plan: starter
+    region: singapore
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: workshop-desk
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      # Server connection ONLY (no database name) - TenantOptions.For() appends
+      # the database per garage/control db itself. Render can't assemble this
+      # format automatically, so it's left blank here: set it by hand after
+      # the first sync, from the workshop-desk-db Info page, e.g.
+      #   Host=<internal host>;Port=5432;Username=<user>;Password=<password>
+      - key: Tenancy__Server
+        sync: false
+    disk:
+      name: data
+      mountPath: /app/data
+      sizeGB: 1
