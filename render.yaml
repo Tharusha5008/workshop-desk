@@ -1,6 +1,6 @@
 databases:
   - name: workshop-desk-db
-    plan: starter
+    plan: basic-1gb # 0.5 CPU / 1 GB RAM, max 100 connections - plenty for 2 garages at 20 connections each
     region: singapore
     postgresMajorVersion: "16"
 
