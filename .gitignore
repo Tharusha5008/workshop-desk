@@ -1,0 +1,11 @@
+bin/
+obj/
+node_modules/
+src/Velkora.Workshop.Api/wwwroot/
+*.user
+.vs/
+.vscode/
+.env
+deploy/.env
+*.log
+data/
